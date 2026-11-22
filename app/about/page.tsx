@@ -1,14 +1,30 @@
 import { Container } from "@/components/Container";
+import Image from "next/image";
+import profile from "@/images/profile.jpeg";
 
 export default async function Page() {
   return (
     <Container className="mt-16 sm:mt-32">
       <div className="lg:row-span-2">
         <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Hello there. I&apos;m Pablo Gracia Gil, and I live in sunny
-            Valencia, Spain. Stay and get to know me better!
-          </h1>
+          <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start">
+            <div className="space-y-8">
+              <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+                Hello there.
+              </h1>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+                I&apos;m Pablo, and I live in sunny Valencia, Spain. Stay and
+                get to know me better!
+              </h2>
+            </div>
+            <Image
+              className="w-48 flex-none rounded-lg sm:w-56 lg:w-64"
+              src={profile}
+              alt="Pablo Gracia Gil"
+              sizes="(min-width: 1024px) 16rem, (min-width: 640px) 14rem, 12rem"
+              priority
+            />
+          </div>
           <p>
             I&apos;ve always been drawn to building things. I&apos;m a creator
             at heart - the kind of person who sees a problem and can&apos;t help
