@@ -6,10 +6,23 @@ import { Layout } from "@/components/Layout";
 
 import "@/styles/tailwind.css";
 import { Providers } from "@/components/Providers";
+import { SITE } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Pablo Gracia",
-  description: "Welcome to my personal page",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} · ${SITE.role}`,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  openGraph: {
+    title: `${SITE.name} · ${SITE.role}`,
+    description: SITE.positioning,
+    url: SITE.url,
+    siteName: "with Pablo",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -39,7 +39,7 @@ function DesktopNavigation() {
   return (
     <nav className="hidden md:block">
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        {PAGE_LINKS.sort((a, b) => a.order - b.order).map(
+        {[...PAGE_LINKS].sort((a, b) => a.order - b.order).map(
           ({ href, label, order }) => (
             <NavItem key={order} href={href}>
               {label}
@@ -52,7 +52,19 @@ function DesktopNavigation() {
 }
 
 function MobileNavigation() {
-  return <></>;
+  return (
+    <nav className="md:hidden">
+      <ul className="flex rounded-full bg-white/90 px-2 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
+        {[...PAGE_LINKS]
+          .sort((a, b) => a.order - b.order)
+          .map(({ href, label, order }) => (
+            <NavItem key={order} href={href}>
+              {label}
+            </NavItem>
+          ))}
+      </ul>
+    </nav>
+  );
 }
 
 function SunIcon(props: React.ComponentPropsWithoutRef<"svg">) {
@@ -96,10 +108,6 @@ function ThemeToggle() {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    console.log("Theme: ", resolvedTheme);
-  }, [resolvedTheme]);
-
   return (
     <button
       type="button"
@@ -117,12 +125,12 @@ export function Header() {
   return (
     <header>
       <Container className="w-full pt-6">
-        <div className="grid grid-cols-3 gap-4">
-          <div className="col-start-2 col-end-3 flex flex-1 justify-end md:justify-center">
+        <div className="flex items-center justify-between gap-4 md:grid md:grid-cols-3">
+          <div className="flex flex-1 justify-start md:col-start-2 md:justify-center">
             <DesktopNavigation />
             <MobileNavigation />
           </div>
-          <div className="col-start-3 flex justify-end md:flex-1">
+          <div className="flex justify-end md:col-start-3">
             <ThemeToggle />
           </div>
         </div>
