@@ -9,7 +9,7 @@ export function Footer() {
         <ContainerInner className="pb-16 pt-10 border-t border-zinc-100 dark:border-zinc-700/40">
           <div className="flex flex-col flex-1  gap-y-6 justify-between sm:flex-row">
             <div className="flex flex-row space-x-2 text-zinc-800 dark:text-zinc-200 text-sm font-semibold">
-              {PAGE_LINKS.sort((a, b) => a.order - b.order).map(
+              {[...PAGE_LINKS].sort((a, b) => a.order - b.order).map(
                 ({ href, label, order }) => (
                   <Link
                     href={href}
