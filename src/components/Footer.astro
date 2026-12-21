@@ -1,0 +1,28 @@
+---
+import { PAGE_LINKS } from "@/data/page-links";
+import ContainerInner from "./ContainerInner.astro";
+import ContainerOuter from "./ContainerOuter.astro";
+---
+
+<footer class="mt-32 flex-none">
+  <ContainerOuter>
+    <ContainerInner class="border-t border-zinc-100 pt-10 pb-16 dark:border-zinc-700/40">
+      <div class="flex flex-1 flex-col justify-between gap-y-6 sm:flex-row">
+        <div class="flex flex-row space-x-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+          {PAGE_LINKS.map(({ href, label }) => (
+            <a
+              href={href}
+              class="transition hover:text-teal-500 dark:hover:text-teal-400"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <p class="text-sm text-zinc-400 dark:text-zinc-500">
+          &copy; {new Date().getFullYear()} Pablo Gracia Gil. All rights
+          reserved.
+        </p>
+      </div>
+    </ContainerInner>
+  </ContainerOuter>
+</footer>

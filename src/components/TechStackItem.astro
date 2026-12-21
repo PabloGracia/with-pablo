@@ -1,0 +1,14 @@
+---
+import type { ImageMetadata } from "astro";
+import Logo from "./Logo.astro";
+
+type Props = { logo: ImageMetadata; name: string };
+const { logo, name } = Astro.props;
+---
+
+<div class="flex flex-row items-center space-x-4 text-zinc-700 dark:text-zinc-300">
+  <div class="h-7 w-7 content-center">
+    <Logo src={logo} alt={`${name} logo`} />
+  </div>
+  <span>{name}</span>
+</div>
