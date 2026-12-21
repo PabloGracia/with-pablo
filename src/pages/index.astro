@@ -1,0 +1,25 @@
+---
+import Container from "@/components/Container.astro";
+import Resume from "@/components/Resume.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout description="I'm Pablo, a Product Engineer based in Valencia, Spain. I'm passionate about building products that make a positive difference in people's lives.">
+  <Container class="mt-9">
+    <div class="flex max-w-2xl flex-col gap-y-6">
+      <h1 class="text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
+        Web developer, Product Manager, and 3D printing aficionado.
+      </h1>
+      <p class="text-base text-zinc-600 dark:text-zinc-400">
+        I'm Pablo, a Product Engineer based in Valencia, Spain. I'm passionate
+        about building products that make a positive difference in people's
+        lives.
+      </p>
+      <SocialLinks />
+    </div>
+  </Container>
+  <Container class="mt-24 md:mt-28">
+    <Resume />
+  </Container>
+</Layout>

@@ -1,0 +1,39 @@
+---
+// Inline and in <head>, so the theme is set before the first paint. The system
+// setting decides the theme; the toggle overrides it for the rest of the visit,
+// until the system setting changes.
+---
+
+<script is:inline>
+  (() => {
+    const KEY = "theme";
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    // Storage throws when the browser blocks it; the toggle then lasts one page.
+    const storage = (use) => {
+      try {
+        return use(window.sessionStorage);
+      } catch {
+        return null;
+      }
+    };
+    const apply = (dark) => {
+      const root = document.documentElement;
+      root.classList.toggle("dark", dark);
+      root.style.colorScheme = dark ? "dark" : "light";
+      document.dispatchEvent(new CustomEvent("theme:changed"));
+    };
+
+    const chosen = storage((s) => s.getItem(KEY));
+    apply(chosen ? chosen === "dark" : system.matches);
+
+    system.addEventListener("change", (event) => {
+      storage((s) => s.removeItem(KEY));
+      apply(event.matches);
+    });
+    document.addEventListener("theme:toggle", () => {
+      const dark = !document.documentElement.classList.contains("dark");
+      storage((s) => s.setItem(KEY, dark ? "dark" : "light"));
+      apply(dark);
+    });
+  })();
+</script>

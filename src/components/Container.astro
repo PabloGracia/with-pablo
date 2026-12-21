@@ -1,0 +1,12 @@
+---
+import ContainerInner from "./ContainerInner.astro";
+import ContainerOuter from "./ContainerOuter.astro";
+
+type Props = { class?: string };
+---
+
+<ContainerOuter class={Astro.props.class}>
+  <ContainerInner>
+    <slot />
+  </ContainerInner>
+</ContainerOuter>

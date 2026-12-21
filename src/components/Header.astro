@@ -1,0 +1,44 @@
+---
+import { PAGE_LINKS } from "@/data/page-links";
+import { publicPath } from "@/lib/public-path";
+import Container from "./Container.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const path = publicPath(Astro.url);
+---
+
+<header>
+  <Container class="w-full pt-6">
+    <div class="flex items-center justify-between gap-2 md:grid md:grid-cols-3 md:items-stretch md:gap-4">
+      <nav class="md:col-start-2 md:justify-self-center" aria-label="Main">
+        <ul class="flex rounded-full bg-white/90 px-2 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm md:px-3 dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
+          {PAGE_LINKS.map(({ href, label }) => {
+            const active = href === path;
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  class:list={[
+                    "relative block px-3 py-2 transition",
+                    active
+                      ? "text-teal-500 dark:text-teal-400"
+                      : "hover:text-teal-500 dark:hover:text-teal-400",
+                  ]}
+                >
+                  {label}
+                  {active && (
+                    <span class="absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0" />
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <div class="flex justify-end md:col-start-3">
+        <ThemeToggle />
+      </div>
+    </div>
+  </Container>
+</header>
