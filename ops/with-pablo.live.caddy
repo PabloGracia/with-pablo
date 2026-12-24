@@ -1,0 +1,12 @@
+# The public addresses. ops/install.sh --live adds this file, once DNS points at
+# the server: before that, Caddy could not get certificates for them. It is read
+# after with-pablo.caddy (by name), which it needs.
+
+www.with-pablo.com {
+	import with-pablo
+	header Strict-Transport-Security "max-age=63072000"
+}
+
+with-pablo.com {
+	redir https://www.with-pablo.com{uri} 308
+}

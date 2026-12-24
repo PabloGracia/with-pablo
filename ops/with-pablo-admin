@@ -1,0 +1,48 @@
+#!/bin/bash
+#
+# with-pablo-admin: the one command the `claude` account may run as root for
+# this site (/etc/sudoers.d/claude-with-pablo). ops/install.sh copies it to
+# /usr/local/sbin, root-owned, so that account cannot change what it does.
+#
+# ADMIN_TEST=1 (never as root; sudo does not pass it on) prints the command
+# instead of running it, for test/ops.test.ts.
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+die() {
+  echo "with-pablo-admin: $*" >&2
+  exit 1
+}
+
+usage() {
+  cat <<USAGE
+Usage: sudo with-pablo-admin COMMAND
+
+  deploy [REF]   run deploy.sh as with-pablo: origin/main (the default) or a
+                 commit sha to roll back to
+USAGE
+}
+
+run=()
+if [[ -n "${ADMIN_TEST:-}" ]]; then
+  [[ $EUID -ne 0 ]] || die "test mode never runs as root"
+  run=(echo "[test]")
+fi
+
+case "${1:-help}" in
+  help | -h | --help) usage ;;
+  deploy)
+    [[ $# -le 2 ]] || die "usage: deploy [origin/main | COMMIT_SHA]"
+    ref=${2:-origin/main}
+    sha='^[0-9a-f]{7,40}$'
+    [[ "$ref" == "origin/main" || "$ref" =~ $sha ]] ||
+      die "deploy takes origin/main or a commit sha"
+    [[ -n "${ADMIN_TEST:-}" || $EUID -eq 0 ]] || die "run it with sudo"
+    ${run[@]+"${run[@]}"} sudo -u with-pablo -- /srv/with-pablo/deploy.sh "$ref"
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

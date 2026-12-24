@@ -1,0 +1,37 @@
+# How this site is served. ops/install.sh copies it to /etc/caddy/sites/.
+
+(with-pablo) {
+	root * /srv/with-pablo/current
+	encode zstd gzip
+
+	# One address per page: /about, never /about/ or /about.html
+	@index path_regexp index ^(.*/)index(\.html)?$
+	redir @index {re.index.1} 308
+	@html path_regexp html ^(/.+)\.html$
+	redir @html {re.html.1} 308
+	@slash path_regexp slash ^(/.*[^/])/+$
+	redir @slash {re.slash.1} 308
+
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+
+	header X-Content-Type-Options nosniff
+	# Files whose name changes when their content does; the rest is checked for
+	# a newer version every time
+	@hashed {
+		path /_astro/*
+		file
+	}
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header ?Cache-Control "public, max-age=0, must-revalidate"
+}
+
+# For checks on the server itself, before and after DNS points at it
+http://with-pablo.localhost {
+	import with-pablo
+}

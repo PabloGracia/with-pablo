@@ -27,7 +27,9 @@ bun run dev
 - `src/data/`: the lists the pages show (work experience, projects, menu).
 - `src/components/`, `src/layouts/`: the pieces pages are made of.
 - `src/assets/`: images, resized and converted at build time.
+- `ops/`: what runs on the server; [docs/server.md](docs/server.md) explains it.
 
 Pages are built as `about.html` and served at `/about`, so the web server has
 to try a path with `.html` added. On Vercel, where the site runs today,
-`cleanUrls` in `vercel.json` does it.
+`cleanUrls` in `vercel.json` does it; on its own server, `ops/with-pablo.caddy`
+will.
