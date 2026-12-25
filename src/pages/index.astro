@@ -1,25 +1,91 @@
 ---
+import { Image } from "astro:assets";
+import profile from "@/assets/profile.jpeg";
+import Arc from "@/components/Arc.astro";
 import Container from "@/components/Container.astro";
+import ProjectList from "@/components/ProjectList.astro";
 import Resume from "@/components/Resume.astro";
 import SocialLinks from "@/components/SocialLinks.astro";
+import { SITE } from "@/data/site";
 import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout description="I'm Pablo, a Product Engineer based in Valencia, Spain. I'm passionate about building products that make a positive difference in people's lives.">
+<Layout description={SITE.description}>
   <Container class="mt-9">
     <div class="flex max-w-2xl flex-col gap-y-6">
-      <h1 class="text-4xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
-        Web developer, Product Manager, and 3D printing aficionado.
+      <Image
+        class="h-20 w-20 rounded-full object-cover"
+        src={profile}
+        alt="Pablo Gracia Gil"
+        width={80}
+        height={80}
+        fit="cover"
+        densities={[1, 2, 3]}
+        priority
+      />
+      <p class="text-sm font-medium tracking-wide text-teal-600 uppercase dark:text-teal-400">
+        {SITE.role}
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+        {SITE.positioning}
       </h1>
       <p class="text-base text-zinc-600 dark:text-zinc-400">
-        I'm Pablo, a Product Engineer based in Valencia, Spain. I'm passionate
-        about building products that make a positive difference in people's
-        lives.
+        I'm Pablo, a Product Builder based in Valencia, Spain. I take things
+        from a customer problem to something deployed that people actually use.
       </p>
-      <SocialLinks />
+      <p class="text-base text-zinc-600 dark:text-zinc-400">
+        I tinker by nature: hardware projects, puzzles, code, prompting, 3D
+        design. If it can be taken apart and made to work better, I'm probably
+        already thinking about it.
+      </p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a
+          href={`mailto:${SITE.email}`}
+          class="rounded-full bg-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-100 transition hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600"
+        >
+          Talk with Pablo
+        </a>
+        <SocialLinks />
+      </div>
     </div>
   </Container>
+
   <Container class="mt-24 md:mt-28">
-    <Resume />
+    <section aria-labelledby="projects-heading">
+      <h2
+        id="projects-heading"
+        class="mb-8 text-2xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100"
+      >
+        Things I've built
+      </h2>
+      <ProjectList />
+    </section>
+  </Container>
+
+  <Container class="mt-24 md:mt-28">
+    <div class="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:gap-x-16">
+      <Arc />
+      <div class="lg:pt-14">
+        <Resume />
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-24 md:mt-28">
+    <div class="rounded-2xl bg-zinc-50 p-8 dark:bg-zinc-800/50">
+      <p class="text-lg font-semibold text-zinc-800 dark:text-zinc-100">
+        Have an idea you want a second opinion on?
+      </p>
+      <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        {SITE.positioning} Write to{" "}
+        <a
+          href={`mailto:${SITE.email}`}
+          class="font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+        >
+          {SITE.email}
+        </a>
+        .
+      </p>
+    </div>
   </Container>
 </Layout>

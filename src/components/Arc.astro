@@ -1,0 +1,31 @@
+---
+import { ARC } from "@/data/arc";
+---
+
+<section aria-labelledby="arc-heading">
+  <h2
+    id="arc-heading"
+    class="text-2xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100"
+  >
+    From simulating engines to building the thing myself
+  </h2>
+  <ol class="mt-8 space-y-6 border-l border-zinc-200 pl-6 dark:border-zinc-700">
+    {ARC.map(({ period, title, description }) => (
+      <li class="relative">
+        <span
+          aria-hidden="true"
+          class="absolute top-1.5 -left-[29px] h-2.5 w-2.5 rounded-full bg-teal-500 ring-4 ring-white dark:ring-zinc-900"
+        />
+        <p class="text-xs font-medium text-zinc-400 dark:text-zinc-500">
+          {period}
+        </p>
+        <h3 class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
+          {title}
+        </h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          {description}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>

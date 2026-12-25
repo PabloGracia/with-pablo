@@ -24,7 +24,7 @@ bun run dev
 ## Where things are
 
 - `src/pages/`: one file per page.
-- `src/data/`: the lists the pages show (work experience, projects, menu).
+- `src/data/`: what the pages show (who I am, work experience, projects, menu).
 - `src/components/`, `src/layouts/`: the pieces pages are made of.
 - `src/assets/`: images, resized and converted at build time.
 - `ops/`: what runs on the server; [docs/server.md](docs/server.md) explains it.
