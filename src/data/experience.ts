@@ -1,6 +1,5 @@
 import type { ImageMetadata } from "astro";
 import microsoft from "@/assets/logos/microsoft.svg";
-import plantylight from "@/assets/logos/plantylight.svg";
 import ricardo from "@/assets/logos/ricardo.svg";
 
 export type Experience = {
@@ -9,21 +8,23 @@ export type Experience = {
   from: string;
   /** Missing while the job is current. */
   to?: string;
-  logo: ImageMetadata;
+  /** The company's initials are shown when there is none. */
+  logo?: ImageMetadata;
 };
 
 /** Newest first. */
 export const EXPERIENCE: Experience[] = [
   {
-    company: "plantylight",
-    jobTitle: "3D Designer",
-    from: "2023",
-    logo: plantylight,
+    company: "Microsoft",
+    jobTitle: "Senior Product Manager · Builder",
+    from: "2025",
+    logo: microsoft,
   },
   {
     company: "Microsoft",
     jobTitle: "Product Manager",
     from: "2022",
+    to: "2025",
     logo: microsoft,
   },
   {
@@ -36,8 +37,21 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "Ricardo",
     jobTitle: "Software Engineer",
-    from: "2018",
+    from: "2019",
     to: "2020",
     logo: ricardo,
+  },
+  {
+    company: "Ricardo",
+    jobTitle: "CFD Simulation Engineer",
+    from: "2018",
+    to: "2019",
+    logo: ricardo,
+  },
+  {
+    company: "GE Aviation",
+    jobTitle: "Intern, Aero, Performance & Thermal",
+    from: "2017",
+    to: "2018",
   },
 ];

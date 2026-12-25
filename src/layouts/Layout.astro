@@ -2,17 +2,20 @@
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import ThemeScript from "@/components/ThemeScript.astro";
+import { SITE } from "@/data/site";
 import { publicPath } from "@/lib/public-path";
 import "@/styles/global.css";
 
 type Props = {
-  /** Left out on the home page, which is titled with the name alone. */
+  /** Left out on the home page, which is titled with the name and role. */
   title?: string;
   description: string;
 };
 
 const { title, description } = Astro.props;
-const fullTitle = title ? `${title} - Pablo Gracia` : "Pablo Gracia";
+const fullTitle = title
+  ? `${title} · ${SITE.name}`
+  : `${SITE.name} · ${SITE.role}`;
 const canonical = new URL(publicPath(Astro.url), Astro.site);
 ---
 
@@ -26,6 +29,8 @@ const canonical = new URL(publicPath(Astro.url), Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="with Pablo" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

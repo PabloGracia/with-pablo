@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { PROJECTS, PROJECT_STATUS_LABEL } from "@/data/projects";
 
 // Checks what is actually served, so run `bun run build` first.
 const DIST = join(import.meta.dir, "..", "dist");
@@ -10,8 +11,6 @@ const PAGES = {
   "/about": "about.html",
   "/projects": "projects.html",
   "/projects/ajudadana": "projects/ajudadana.html",
-  "/projects/pynqle": "projects/pynqle.html",
-  "/projects/with-pablo": "projects/with-pablo.html",
 };
 
 const read = (file: string) => readFileSync(join(DIST, file), "utf8");
@@ -50,6 +49,30 @@ describe.each(Object.entries(PAGES))("%s", (path, file) => {
     const inMenu = ["/", "/about", "/projects"].includes(path);
     expect(current).toEqual(inMenu ? [path] : []);
   });
+});
+
+describe.each(["/", "/projects"] as const)("projects on %s", (path) => {
+  const cards = all(read(PAGES[path]), /<li>(.*?)<\/li>/gs).filter((item) =>
+    item.includes("<h3")
+  );
+
+  test("are all listed, each with its status", () => {
+    expect(cards).toHaveLength(PROJECTS.length);
+    PROJECTS.forEach(({ title, status }, index) => {
+      expect(cards[index]).toContain(title);
+      expect(cards[index]).toContain(PROJECT_STATUS_LABEL[status]);
+    });
+  });
+
+  test("link only to the ones with a page of their own", () => {
+    const links = cards.map((card) => all(card, /<a href="([^"]+)"/g));
+    expect(links).toEqual(PROJECTS.map(({ href }) => (href ? [href] : [])));
+  });
+});
+
+test("the placeholder pages are gone", () => {
+  expect(existsSync(join(DIST, "projects/pynqle.html"))).toBe(false);
+  expect(existsSync(join(DIST, "projects/with-pablo.html"))).toBe(false);
 });
 
 test("there is a page for addresses that do not exist", () => {
