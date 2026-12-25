@@ -4,8 +4,8 @@ The site is a folder of static files. On the server, [Caddy](https://caddyserver
 serves that folder and gets the HTTPS certificates; no process of this site
 keeps running. The server is shared with other apps.
 
-**Status (2026-12-24):** prepared, not in use. The public site is still served
-by Vercel.
+**Status (2026-12-24):** in use. Merging to `main` deploys. The Vercel project
+is kept for now, to go back to.
 
 | On the server                            | What it is                                                                                                                      |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,12 +13,13 @@ by Vercel.
 | `/srv/with-pablo/releases/`              | The version online and the one before it                                                                                        |
 | `/srv/with-pablo/current`                | A link to the version online: what Caddy serves                                                                                 |
 | `/srv/with-pablo/deploy.sh`              | A copy of [`ops/deploy.sh`](../ops/deploy.sh)                                                                                   |
+| `/srv/with-pablo/.ssh/authorized_keys`   | The key GitHub Actions deploys with, limited to `deploy.sh`                                                                     |
 | `/srv/deploy.lock`                       | Shared by every app: held during a deploy, so that only one runs at a time                                                      |
 | `/etc/caddy/sites/with-pablo.caddy`      | A copy of [`ops/with-pablo.caddy`](../ops/with-pablo.caddy): how the site is served                                             |
 | `/etc/caddy/sites/with-pablo.live.caddy` | A copy of [`ops/with-pablo.live.caddy`](../ops/with-pablo.live.caddy): the public addresses. There only once the site is public |
 | `/usr/local/sbin/with-pablo-admin`       | A copy of [`ops/with-pablo-admin`](../ops/with-pablo-admin): the coding agent's one root command here, which can only deploy    |
 
-The site has no secrets and no settings of its own.
+The site has no secrets and no settings of its own on the server.
 
 ## Setting it up
 
@@ -58,8 +59,39 @@ first deploy, at the version in `package.json`.
    sudo bash /srv/with-pablo/app/ops/install.sh --live
    ```
 
-To go back, point the `A` record at Vercel again. Keep the Vercel project until
-the server has proved itself.
+To go back, point the `A` record at Vercel (`76.76.21.21`) again, for as long as
+its project exists.
+
+## Deploying on merge
+
+The `deploy` job in [`ci.yml`](../.github/workflows/ci.yml) runs on `main` after
+the tests pass. It logs in as `with-pablo` with a key that can do one thing: run
+`deploy.sh` for what is on `main`. A leaked key could deploy again and nothing
+else, and rolling back stays a command for a person or the coding agent.
+
+To set it up, or to replace the key:
+
+1. On your computer, make the key and give GitHub its private half and the
+   server's fingerprint:
+
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C "with-pablo github-actions" -f ~/.ssh/with-pablo-ci
+   gh secret set DEPLOY_SSH_KEY -R PabloGracia/with-pablo < ~/.ssh/with-pablo-ci
+   ssh-keyscan -t ecdsa www.with-pablo.com 2>/dev/null | ssh-keygen -lf - | awk '{print $2}' | gh secret set DEPLOY_SSH_FINGERPRINT -R PabloGracia/with-pablo
+   cat ~/.ssh/with-pablo-ci.pub
+   ```
+
+   The fingerprint has to be the ECDSA one: it is the key the action asks for.
+
+2. On the server, allow the public half, the line that the last command showed:
+
+   ```bash
+   sudo install -d -m 700 -o with-pablo -g with-pablo /srv/with-pablo/.ssh
+   sudo install -m 600 -o with-pablo -g with-pablo /dev/null /srv/with-pablo/.ssh/authorized_keys
+   echo 'restrict,command="/srv/with-pablo/deploy.sh" <public key>' | sudo tee /srv/with-pablo/.ssh/authorized_keys
+   ```
+
+3. Delete the private key from your computer: `rm ~/.ssh/with-pablo-ci`.
 
 ## Day to day
 
@@ -68,9 +100,9 @@ sudo -u with-pablo /srv/with-pablo/deploy.sh          # what is on main
 sudo -u with-pablo /srv/with-pablo/deploy.sh <sha>    # an earlier commit
 ```
 
-Merging does not deploy to the server yet. A build that fails leaves the site as
-it was, and a version that Caddy does not serve correctly is swapped back for
-the one before.
+Merging to `main` does the first of these by itself. A build that fails leaves
+the site as it was, and a version that Caddy does not serve correctly is swapped
+back for the one before.
 
 A change under `ops/` reaches the server only when it is deployed and then
 installed. Read what changed first, since it runs as root:

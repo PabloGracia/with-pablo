@@ -30,6 +30,9 @@ bun run dev
 - `ops/`: what runs on the server; [docs/server.md](docs/server.md) explains it.
 
 Pages are built as `about.html` and served at `/about`, so the web server has
-to try a path with `.html` added. On Vercel, where the site runs today,
-`cleanUrls` in `vercel.json` does it; on its own server, `ops/with-pablo.caddy`
-will.
+to try a path with `.html` added: `ops/with-pablo.caddy` does it.
+
+## Where it runs
+
+On a server of my own, as files served by Caddy. Merging to `main` deploys.
+[docs/server.md](docs/server.md) has the details.
